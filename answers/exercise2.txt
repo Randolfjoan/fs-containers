@@ -1,0 +1,15 @@
+$ docker container run -it --name app-basics ubuntu bash
+Unable to find image 'ubuntu:latest' locally
+latest: Pulling from library/ubuntu
+...
+Digest: sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
+Status: Downloaded newer image for ubuntu:latest
+root@12614b8a38ab:/# mkdir -p /usr/src/app
+root@12614b8a38ab:/# touch /usr/src/app/index.js
+root@12614b8a38ab:/# ls -la /usr/src/app
+total 8
+drwxr-xr-x 2 root root 4096 Dec 19 00:33 .
+drwxr-xr-x 1 root root 4096 Dec 19 00:33 ..
+-rw-r--r-- 1 root root    0 Dec 19 00:33 index.js
+root@12614b8a38ab:/# exit
+exit

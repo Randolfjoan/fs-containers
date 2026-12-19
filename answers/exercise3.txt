@@ -1,0 +1,12 @@
+$ docker start -i app-basics
+root@12614b8a38ab:/# apt-get update
+...
+Reading package lists... Done
+root@12614b8a38ab:/# apt-get -y install nano
+...
+Setting up nano ...
+root@12614b8a38ab:/# nano /usr/src/app/index.js
+root@12614b8a38ab:/# cat /usr/src/app/index.js
+console.log('Hello World')
+root@12614b8a38ab:/# exit
+exit

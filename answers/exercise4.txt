@@ -1,0 +1,14 @@
+$ docker start -i app-basics
+root@12614b8a38ab:/# apt-get update
+...
+root@12614b8a38ab:/# apt-get -y install curl
+...
+root@12614b8a38ab:/# curl -sL https://deb.nodesource.com/setup_24.x | bash
+...
+## Run `sudo apt-get install -y nodejs` to install Node.js 24.x and npm
+root@12614b8a38ab:/# apt install -y nodejs
+...
+root@12614b8a38ab:/# node /usr/src/app/index.js
+Hello World
+root@12614b8a38ab:/# exit
+exit
