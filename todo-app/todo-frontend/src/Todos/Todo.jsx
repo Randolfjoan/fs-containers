@@ -11,28 +11,32 @@ const Todo = ({ todo, deleteTodo, completeTodo }) => {
 
   const doneInfo = (
     <>
-      <span>This todo is done</span>
-      <span>
-        <button onClick={onClickDelete}> Delete </button>
+      <span className="todo-status todo-status-done">This todo is done</span>
+      <span className="todo-actions">
+        <button type="button" className="btn-danger" onClick={onClickDelete}>
+          Delete
+        </button>
       </span>
     </>
   )
 
   const notDoneInfo = (
     <>
-      <span>
-        This todo is not done
-      </span>
-      <span>
-        <button onClick={onClickDelete}> Delete </button>
-        <button onClick={onClickComplete}> Set as done </button>
+      <span className="todo-status todo-status-pending">This todo is not done</span>
+      <span className="todo-actions">
+        <button type="button" className="btn-danger" onClick={onClickDelete}>
+          Delete
+        </button>
+        <button type="button" className="btn-primary" onClick={onClickComplete}>
+          Set as done
+        </button>
       </span>
     </>
   )
 
   return (
-    <div style={{ display: 'flex', justifyContent: 'space-between', maxWidth: '70%', margin: 'auto' }}>
-      <span>
+    <div className="todo-item">
+      <span className={todo.done ? 'todo-text todo-text-done' : 'todo-text'}>
         {todo.text}
       </span>
       {todo.done ? doneInfo : notDoneInfo}

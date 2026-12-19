@@ -6,6 +6,8 @@
 var app = require('../app');
 var debug = require('debug')('todo-express-backend:server');
 var http = require('http');
+var { disconnectMongo } = require('../mongo');
+var redis = require('../redis');
 
 /**
  * Get port from environment and store in Express.
@@ -87,3 +89,23 @@ function onListening() {
     : 'port ' + addr.port;
   debug('Listening on ' + bind);
 }
+
+var shuttingDown = false;
+function shutdown(signal) {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  debug('Received ' + signal + ', shutting down gracefully');
+  server.close(async function () {
+    try {
+      await Promise.allSettled([disconnectMongo(), redis.disconnect()]);
+    } finally {
+      process.exit(0);
+    }
+  });
+  setTimeout(function () {
+    process.exit(1);
+  }, 10000).unref();
+}
+
+process.on('SIGINT', function () { shutdown('SIGINT'); });
+process.on('SIGTERM', function () { shutdown('SIGTERM'); });

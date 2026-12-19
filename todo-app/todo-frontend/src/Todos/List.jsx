@@ -3,14 +3,13 @@ import Todo from './Todo'
 
 const TodoList = ({ todos, deleteTodo, completeTodo }) => {
   return (
-    <>
+    <ul className="todo-list">
       {todos.map(todo => (
-        <React.Fragment key={todo._id}>
-          <hr />
+        <li key={todo._id} className="todo-list-item">
           <Todo todo={todo} deleteTodo={deleteTodo} completeTodo={completeTodo} />
-        </React.Fragment>
+        </li>
       ))}
-    </>
+    </ul>
   )
 }
 

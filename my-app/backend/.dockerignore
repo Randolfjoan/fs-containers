@@ -1,0 +1,12 @@
+.git
+.gitignore
+.env*
+node_modules
+npm-debug.log*
+redis_data
+mongo_data
+Dockerfile*
+dev.Dockerfile
+docker-compose*.yml
+README.md
+*.log
