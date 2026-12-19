@@ -1,0 +1,29 @@
+$ docker exec -it todo-backend-redis-1 redis-cli
+127.0.0.1:6379> KEYS *
+1) "added_todos"
+127.0.0.1:6379> GET added_todos
+"1"
+127.0.0.1:6379> SET added_todos 9001
+OK
+127.0.0.1:6379> exit
+
+$ curl -s http://localhost:3000/statistics
+{"added_todos":9001}
+
+$ curl -s -X POST http://localhost:3000/todos -H 'Content-Type: application/json' -d '{"text":"Todo created after SET 9001"}'
+{"text":"Todo created after SET 9001","done":false,"_id":"6b25dae07c6e2aac15576d4a","__v":0}
+
+$ docker exec -it todo-backend-redis-1 redis-cli
+127.0.0.1:6379> GET added_todos
+"9002"
+127.0.0.1:6379> DEL added_todos
+(integer) 1
+127.0.0.1:6379> exit
+
+$ curl -s -X POST http://localhost:3000/todos -H 'Content-Type: application/json' -d '{"text":"Todo created after DEL"}'
+{"text":"Todo created after DEL","done":false,"_id":"6b25dadf7c6e2aac15576d4c","__v":0}
+
+$ docker exec -it todo-backend-redis-1 redis-cli
+127.0.0.1:6379> GET added_todos
+"1"
+127.0.0.1:6379> exit
