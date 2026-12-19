@@ -8,3 +8,7 @@ todo-app/mongo_data/
 todo-app/test-results/
 todo-app/playwright-report/
 todo-app/playwright/.cache/
+
+# Playwright artifacts (todo-tests)
+todo-tests/test-results/
+todo-tests/playwright-report/
